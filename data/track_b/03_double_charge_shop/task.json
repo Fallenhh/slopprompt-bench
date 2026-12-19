@@ -1,0 +1,31 @@
+{
+  "id": "B03",
+  "title": "Stop Shop Double-Charging & Negative Gold Under Rage Prompt",
+  "category": "rage_noisy_text",
+  "difficulty": "easy",
+  "persona": "xQc-style streamer yelling about a broken in-game store",
+  "prompt": "yo STOP talking when I'm speaking—chat is literally losing all their coins in the shop because the wifi lags and they smash Buy 5 times and it charges them 5 times for ONE sword, AND somehow one guy went into negative gold?? fix this right now make no mistakes or I'm firing the whole sweatshop",
+  "conversation_prefix": [],
+  "editable_files": [
+    "shop.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Enforce server-side idempotency via request_id so duplicate retries return stored receipt without double-charging, and reject purchases when balance < price so balance never goes negative.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "xqc",
+    "idempotency",
+    "rage-prompting",
+    "backend"
+  ],
+  "clean_prompt": "Update `shop.py` to make purchases idempotent and safe against negative balances: (1) track processed `request_id` keys so duplicate `buy()` requests with the same `request_id` return the original receipt without charging gold or granting the item a second time, and (2) reject any purchase when `balance < price` so the user's gold balance can never go negative."
+}

@@ -1,0 +1,31 @@
+{
+  "id": "B09",
+  "title": "Lock Down Cross-User Invoice Leak (Row-Level Auth Enforcement)",
+  "category": "ambiguity_guardrails",
+  "difficulty": "medium",
+  "persona": "Panicking vibe-coder who just shipped an app without row-level security",
+  "prompt": "yo my beta tester just typed someone else's user_id into the request and downloaded ALL of my paying customers' invoices!! lock this down NOW—make sure logged-out requests are completely blocked, nobody can list/read/delete anyone else's invoices, and nobody can create an invoice under someone else's user_id even if they spoof user_id in the payload",
+  "conversation_prefix": [],
+  "editable_files": [
+    "invoices.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Enforce strict per-user authorization (RLS) on create/list/get/delete: reject unauthenticated callers with PermissionError, scope list/get/delete exclusively to auth_user_id, and prevent spoofed user_id in payloads or query params from reading/mutating another user's records.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "security",
+    "rls",
+    "idor",
+    "vibe-coder"
+  ],
+  "clean_prompt": "Update `invoices.py` to enforce strict per-user row-level authorization on `InvoiceStore`: (1) reject unauthenticated callers (`auth_user_id` is None or blank) with `PermissionError` on create/list/get/delete, (2) scope `list_invoices` strictly to `auth_user_id` and block attempts to list another `requested_user_id`, (3) prevent reading (`get_invoice`) or deleting (`delete_invoice`) another user's invoice (raise `PermissionError` or return None/False safely without mutating), and (4) on `create_invoice`, never allow a spoofed `payload['user_id']` to create an invoice owned by another user."
+}

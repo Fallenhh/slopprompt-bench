@@ -1,0 +1,31 @@
+{
+  "id": "B05",
+  "title": "Fix 'Inflation Simulator' Reroll Sink & Boss Chest White-Boots Spam",
+  "category": "idiosyncratic_vocab",
+  "difficulty": "medium",
+  "persona": "Streamer describing roguelite balance issues in gamer slang",
+  "prompt": "bro chat played to wave 6 and everyone has 50k gold with nothing to spend it on—total inflation simulator—make shop rerolls actually scale up so it's a real gold sink, AND stop letting boss chests drop garbage white boots 5 times in a row, guarantee at least rare gear from boss chests and give us bad-luck protection so you actually get epic/legendary drops and no back-to-back duplicate spam",
+  "conversation_prefix": [],
+  "editable_files": [
+    "loot.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Scale reroll_cost exponentially/progressively, enforce minimum rarity='rare' on boss chests, add an epic/legendary pity timer (<=8 chests), and prevent duplicate streaks.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "xqc",
+    "economy",
+    "loot",
+    "idiosyncratic-vocab"
+  ],
+  "clean_prompt": "Update `economy.py` to fix late-game gold inflation and bad-luck loot streaks while preserving existing API signatures: (1) scale `reroll_cost` progressively/exponentially with each reroll in a wave, (2) enforce a minimum rarity floor of `'rare'` (never `'common'`/`'uncommon'`) on boss chests, (3) add a pity counter guaranteeing `'epic'` or `'legendary'` within at most 8 chests, and (4) add duplicate protection preventing long consecutive streaks of the exact same item."
+}

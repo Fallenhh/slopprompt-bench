@@ -1,0 +1,31 @@
+{
+  "id": "B10",
+  "title": "Fix Silent 'Validation Error' & Unsaveable Theme Dropdown in Settings Form",
+  "category": "vibe_to_spec",
+  "difficulty": "easy",
+  "persona": "Non-technical app user frustrated by broken settings page UX",
+  "prompt": "this settings page is driving me insane—when I change the theme dropdown to dark mode the Save button stays greyed out so I can't even save it, AND when something IS wrong it just pops up a useless generic 'Validation Error' without telling me WHICH field is broken! make changing theme mark the form dirty so Save works, and return clear per-field validation errors (display_name, email, theme, auto_save_sec)",
+  "conversation_prefix": [],
+  "editable_files": [
+    "settings_form.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Mark form dirty in set_theme() when theme changes so can_save() becomes True, validate each field independently returning specific field-keyed messages (display_name, email, theme, auto_save_sec), and avoid mutating saved_state when validation fails.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "forms",
+    "validation",
+    "ux-bug",
+    "wild-issue"
+  ],
+  "clean_prompt": "Update `settings_form.py` to fix two form bugs: (1) mark `self.dirty = True` (or compare against `saved_state`) inside `set_theme()` so changing the theme enables `can_save()`, and (2) replace the generic `'_form': 'Validation Error'` in `validate()` with specific per-field error keys (`'display_name'`, `'email'`, `'theme'`, `'auto_save_sec'`) while keeping `saved_state` untouched when `save()` fails validation."
+}

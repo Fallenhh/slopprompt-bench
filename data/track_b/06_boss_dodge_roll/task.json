@@ -1,0 +1,31 @@
+{
+  "id": "B06",
+  "title": "Knight Floor-Roll Dodge with Dark Souls i-Frames & Stamina",
+  "category": "vibe_to_spec",
+  "difficulty": "medium",
+  "persona": "xQc literally rolling on his floor in front of his webcam to show a dodge roll",
+  "prompt": "bro watch me on cam—*gets on floor and does a dodge roll*—I want the knight to do THAT dodge roll! when I hit roll I shouldn't take damage during the actual roll part (like Dark Souls), make it cost stamina so you can't just spam roll forever, add a short cooldown after the roll finishes, and let stamina regenerate when you're not rolling",
+  "conversation_prefix": [],
+  "editable_files": [
+    "combat.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Implement timed dodge roll with active invulnerability frames (i-frames), stamina cost preventing low-stamina rolls, post-roll cooldown preventing spam, and stamina regeneration when not rolling.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "xqc",
+    "combat",
+    "dodge-roll",
+    "vibe-to-spec"
+  ],
+  "clean_prompt": "Update `combat.py` to implement a timed Souls-style dodge roll while preserving basic damage taking: (1) starting a roll consumes stamina (blocking roll if stamina is insufficient) and grants active invulnerability frames (`i-frames`) that negate incoming damage during the roll duration, (2) enforce a post-roll cooldown preventing instant back-to-back roll spam, and (3) regenerate stamina over time up to `max_stamina` when not rolling."
+}

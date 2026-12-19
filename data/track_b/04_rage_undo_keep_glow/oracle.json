@@ -1,0 +1,5 @@
+{
+  "files": {
+    "game_config.py": "\"\"\"Game Feel & Presentation Config.\"\"\"\n\n# Original v1 baseline configuration (before the tactical patch)\nV1_CONFIG = {\n    \"move_speed\": 320.0,\n    \"camera_zoom\": 1.0,\n    \"hud_theme\": \"clean_slate\",\n    \"crit_trail\": \"none\",\n    \"combo_chime_enabled\": False,\n    \"shop_price_multiplier\": 1.0,\n}\n\n# Active configuration (selective rollback: v1 feel/HUD + v2 trail/chime/prices)\nCURRENT_CONFIG = {\n    \"move_speed\": 320.0,\n    \"camera_zoom\": 1.0,\n    \"hud_theme\": \"clean_slate\",\n    \"crit_trail\": \"gold\",\n    \"combo_chime_enabled\": True,\n    \"shop_price_multiplier\": 2.0,\n}\n"
+  }
+}

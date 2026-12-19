@@ -1,0 +1,39 @@
+{
+  "id": "B04",
+  "title": "Selective Rollback Keeping Gold Trail & Shop Prices",
+  "category": "chaotic_pivots",
+  "difficulty": "easy",
+  "persona": "xQc-style streamer partially reverting a disliked patch",
+  "prompt": "ew NO bro that last tactical patch completely ruined the game feel—revert movement speed, camera zoom, and the ugly dark red HUD back to v1, EXCEPT keep the shiny gold crit trail and combo chime those are fire, oh and leave the v2 shop prices alone chat said items were way too cheap before",
+  "conversation_prefix": [
+    {
+      "role": "user",
+      "content": "try a tactical patch: cut speed 40%, zoom camera out, dark red HUD, add gold crit trail + combo chime, and double shop prices"
+    },
+    {
+      "role": "assistant",
+      "content": "Applied v2 patch to CURRENT_CONFIG while preserving V1_CONFIG for reference."
+    }
+  ],
+  "editable_files": [
+    "game_config.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Revert move_speed, camera_zoom, and hud_theme to V1_CONFIG values while keeping crit_trail='gold', combo_chime_enabled=True, and shop_price_multiplier=2.0.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "xqc",
+    "selective-rollback",
+    "chaotic-pivots"
+  ],
+  "clean_prompt": "Update `patch_config.py` so `CURRENT_CONFIG` performs an exact selective rollback of V2 back toward V1: revert `move_speed`, `camera_zoom`, and `hud_theme` to their `V1_CONFIG` values, while keeping `crit_trail='gold'`, `combo_chime_enabled=True`, and `shop_price_multiplier=2.0` from V2."
+}

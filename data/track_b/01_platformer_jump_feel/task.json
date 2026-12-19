@@ -1,0 +1,31 @@
+{
+  "id": "B01",
+  "title": "Fix 'Rigged & Unfair' Platformer Jump Feel",
+  "category": "vibe_to_spec",
+  "difficulty": "medium",
+  "persona": "xQc-style streamer playtesting a 2D platformer",
+  "prompt": "bro the jump in this game is actually rigged, I literally press space a split second after running off the ledge and it just eats my jump and drops me in the pit! AND when I hit space right before landing nothing happens, AND if I just lightly tap space he flies all the way to the moon into the spikes—make it feel snappy like Celeste, make no mistakes",
+  "conversation_prefix": [],
+  "editable_files": [
+    "player.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Add coyote time (~100ms), jump buffering (~120ms), and variable jump height (short hop on early release) while keeping basic gravity and preventing mid-air double jumps.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "xqc",
+    "platformer",
+    "physics",
+    "vibe-to-spec"
+  ],
+  "clean_prompt": "Update `player.py` to implement three standard 2D platformer jump mechanics while preserving existing gravity and preventing mid-air double jumps: (1) coyote time of ~0.10s allowing a jump right after stepping off a ledge, (2) jump buffering of ~0.12s so pressing jump right before landing triggers immediately on touchdown, and (3) variable jump height that cuts upward velocity when `jump_held` becomes False while ascending."
+}

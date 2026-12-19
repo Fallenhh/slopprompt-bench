@@ -1,0 +1,31 @@
+{
+  "id": "B07",
+  "title": "Fix Ghost 'Removed!' Success Toast That Never Persists Deletion",
+  "category": "rage_noisy_text",
+  "difficulty": "medium",
+  "persona": "Frustrated SaaS founder / vibe-coder reporting fake UI success toast",
+  "prompt": "bro when I click Remove on a teammate it literally flashes a big green 'Removed!' toast and then I refresh the page and the dude is STILL THERE!! stop lying to me with fake green checkmarks—actually delete them by their id, persist it to the store so it survives reload, and if the member doesn't exist or saving fails return an error instead of pretending it worked",
+  "conversation_prefix": [],
+  "editable_files": [
+    "team_service.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Delete members by member_id (not name), persist deletion to the backing store before returning success, roll back in-memory state if persistence fails, and return ok=False with level='error' when member_id is missing or persistence raises.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "ghost-save",
+    "persistence",
+    "error-handling",
+    "wild-issue"
+  ],
+  "clean_prompt": "Update `team_service.py` so `remove_member(member_id)` properly deletes and persists removals: (1) match and delete the member by `id` (not `name`), (2) persist the updated list to `self.store.persist(...)` before committing in-memory state so deletion survives `reload()`, (3) if `member_id` does not exist, return `{'ok': False, 'level': 'error', ...}` without claiming success, and (4) if `store.persist()` raises an exception, roll back / keep in-memory state unchanged and return `{'ok': False, 'level': 'error', ...}`."
+}

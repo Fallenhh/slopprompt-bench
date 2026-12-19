@@ -1,0 +1,31 @@
+{
+  "id": "B12",
+  "title": "Fix Couch Co-op Controller Slot Shift on Hot-Unplug & Shared Action Routing",
+  "category": "rage_noisy_text",
+  "difficulty": "medium",
+  "persona": "Indie local-multiplayer dev frustrated by gamepad disconnect bugs",
+  "prompt": "bro our couch co-op game completely breaks whenever player 1's controller battery dies or unplugs—suddenly player 2 gets shifted into player 1's slot and steals their character! AND why do I have to hardcode separate jump_p1 / jump_p2 actions?! Keep every player locked to their slot when a controller disconnects & reconnects, and route a single shared action like 'jump' by device_id!",
+  "conversation_prefix": [],
+  "editable_files": [
+    "input_router.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Bind player slots stably to device_id so disconnecting device 1 never shifts device 2 out of slot 2, restore reconnecting devices to their previous slot, avoid colliding with active slots for new devices, and route shared action names (e.g. 'jump') cleanly by device_id.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "godot",
+    "gamepad",
+    "multiplayer",
+    "wild-issue"
+  ],
+  "clean_prompt": "Update `input_router.py` to stabilize local multiplayer controller slots and action routing: (1) bind each `device_id` persistently to its assigned `player_slot` so disconnecting device 1 never shifts device 2 out of slot 2, (2) restore a previously bound `device_id` to its original slot on reconnect and ensure new devices never collide with active/reserved slots, and (3) allow `handle_action(device_id, action)` to route shared action names (like `'jump'`) cleanly to `{'player_slot': slot, 'device_id': device_id, 'action': action}` while returning `None` for disconnected devices."
+}

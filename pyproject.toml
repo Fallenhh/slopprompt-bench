@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slopprompt-bench"
+version = "0.1.0"
+description = "Pure-text benchmark for evaluating LLM intent alignment under messy, low-jargon, high-emotion, non-technical slop prompts."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "SlopPrompt-Bench Contributors" }]
+keywords = ["llm", "benchmark", "vibe-coding", "slop-prompt", "intent-alignment", "evaluation"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+slopprompt-bench = "slopprompt_bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["slopprompt_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

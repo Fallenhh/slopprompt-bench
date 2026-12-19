@@ -1,0 +1,31 @@
+{
+  "id": "B11",
+  "title": "Prevent Accidental Go-Live From Window Auto-Focus & Super Key (OBS Bug)",
+  "category": "rage_noisy_text",
+  "difficulty": "medium",
+  "persona": "Livestreamer panicking after accidentally going live to thousands of viewers",
+  "prompt": "PLEASE FIX THIS I literally tapped the Windows/Super key to check Discord and the app went LIVE by accident because Start Streaming stays auto-focused when the window regains focus!! Stop auto-focusing Start Streaming on window focus, never let Super/Win/Meta or modifier-key combos trigger going live, and require a deliberate confirmation before actually going live!",
+  "conversation_prefix": [],
+  "editable_files": [
+    "stream_ui.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Do not auto-focus 'start_streaming' on on_window_focus(), ignore Super/Win/Meta keys and any modifier-key combinations when activating buttons, and require an explicit confirmation step (pending_go_live_confirm -> confirm_go_live) before setting is_live=True.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "obs",
+    "accidental-action",
+    "safety-ux",
+    "wild-issue"
+  ],
+  "clean_prompt": "Update `stream_ui.py` to prevent accidental broadcasts: (1) `on_window_focus()` must never focus `'start_streaming'` (clear focus if it was on `'start_streaming'`), (2) `press_key(key, modifiers)` must ignore `'Super'`/`'Meta'`/`'Win'` keys and any key press with non-empty `modifiers`, and (3) activating `'start_streaming'` must set `pending_go_live_confirm = True` while keeping `is_live = False` until `confirm_go_live()` is explicitly called."
+}

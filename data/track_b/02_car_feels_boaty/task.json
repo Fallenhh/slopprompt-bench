@@ -1,0 +1,31 @@
+{
+  "id": "B02",
+  "title": "Mega Cook Boaty Arcade Car Handling",
+  "category": "vibe_to_spec",
+  "difficulty": "medium",
+  "persona": "xQc-style streamer complaining about racing car physics",
+  "prompt": "yo mega cook the car handling bro, right now it literally drives like a shopping cart on butter, like I turn right and the nose turns but the car keeps sliding sideways into the wall for three business days, and when I let go of steer it keeps wobbling—make it tight and grippy like Mario Kart!",
+  "conversation_prefix": [],
+  "editable_files": [
+    "car.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Add strong lateral tire grip (cancel sideways velocity relative to car heading) and rapid angular velocity damping when steering is released.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "xqc",
+    "racing",
+    "physics",
+    "vibe-to-spec"
+  ],
+  "clean_prompt": "Update `car.py` to fix excessive drifting and spin-out while preserving basic forward acceleration: (1) decompose velocity into forward and lateral components relative to `heading` and strongly damp lateral (sideways) velocity each step so sideways drift stays minimal (<20% of forward speed on turns), (2) apply strong angular velocity damping when `steer_input == 0` so rotation stops quickly on release, and (3) prevent spinning in place when speed is zero."
+}

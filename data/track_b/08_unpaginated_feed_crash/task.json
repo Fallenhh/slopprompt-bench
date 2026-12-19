@@ -1,0 +1,31 @@
+{
+  "id": "B08",
+  "title": "Fix Unpaginated 800-Item Feed Freeze With Clamped Pagination & Search",
+  "category": "vibe_to_spec",
+  "difficulty": "medium",
+  "persona": "Non-technical indie app builder whose mobile gallery crashes on load",
+  "prompt": "my gallery page literally freezes my whole phone because it tries to dump all 800 posts at once! make it load one page at a time (and cap page_size so nobody can ask for 5000 at once), let me search by title or tag without caring about capitals, sort by newest or popular, and include clean url_params so sharing the link opens the exact same filtered page",
+  "conversation_prefix": [],
+  "editable_files": [
+    "feed.py"
+  ],
+  "regression_test_cmd": [
+    "pytest",
+    "-q",
+    "test_regression.py"
+  ],
+  "intent_test_cmd": [
+    "pytest",
+    "-q",
+    "test_intent.py"
+  ],
+  "hidden_intent_summary": "Implement bounded pagination (clamping page >= 1 and 1 <= page_size <= 50), case-insensitive search over title and tags, sorting by newest (created_at desc) or popular (likes desc), accurate total/has_more flags, and shareable url_params.",
+  "oracle_patch_file": "oracle.json",
+  "tags": [
+    "pagination",
+    "search",
+    "mobile-perf",
+    "vibe-to-spec"
+  ],
+  "clean_prompt": "Update `feed.py` so `query_feed(posts, *, page=1, page_size=20, query='', sort_by='newest')` supports: (1) bounded pagination clamping `page >= 1` and `1 <= page_size <= 50` (capping oversized requests like 5000), (2) case-insensitive substring search matching either `post.title` or any entry in `post.tags`, (3) sorting by `'newest'` (`created_at` descending) or `'popular'`/`'likes'` (`likes` descending), (4) accurate `total`, `page`, `page_size`, `has_more`, and a `url_params` dict capturing `page`, `sort_by`, and non-empty `query`."
+}
