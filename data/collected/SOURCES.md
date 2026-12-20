@@ -35,3 +35,9 @@ Total curated real-world entries: **215** (all pure-text English, spanning non-c
 | `jellyfin/jellyfin` | 15 |
 | `bitwarden/clients` | 10 |
 | `godotengine/godot` | 9 |
+
+## Companion WildChat-1M Multi-Turn Extract (`wildchat_user_turns.jsonl`)
+
+In addition to the 215 single-source entries above, [wildchat_user_turns.jsonl](wildchat_user_turns.jsonl) contains **50 verified verbatim multi-turn conversation prefixes (165 user turns)** sampled from `allenai/WildChat-1M` (ODC-By 1.0) — bringing the total collected wild datapoints to **265**. See [WILDCHAT.md](WILDCHAT.md) for snapshot pinning and Parquet verification (`scripts/verify_wildchat.py`).
+
+Fifteen high-signal multi-turn dialogues from this extract have been promoted with their full restored intervening assistant turns, paired `clean_conversation` twins, and grading rubrics into Track A (`A51–A65`) via `scripts/add_wildchat_paired_tasks.py`.

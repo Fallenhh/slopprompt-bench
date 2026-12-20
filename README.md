@@ -20,30 +20,31 @@ From every paired run we compute:
 
 ---
 
-## Dataset Overview (62 Paired Tasks + 215 Sourced Wild Datapoints)
+## Dataset Overview (77 Paired Tasks + 265 Sourced Wild Datapoints)
 
-### Track A — Cross-Domain Pure-Text Intent Decoding (50 Paired Tasks: `A01–A50`)
-Covers both **everyday non-coding human vagueness** (`A37–A50`: graphic design *"make it pop" / "wider circle not oval" / "up and downy letters"*, video editing *"something feels off"*, audio mixing *"muddy like a cave"*, copywriting *"make it punchier"*, corporate 1:1 *"more executive presence"*, IT helpdesk *"the internet is down"*, Excel auditing, UX color semantics) AND **non-technical builder/creator prompts** (`A01–A36`), across 5 pragmatic dimensions:
+### Track A — Cross-Domain Pure-Text Intent Decoding (65 Paired Tasks: `A01–A65`)
+Covers **27 pure non-coding everyday vagueness & multi-turn pragmatic tasks** (`A37–A50` curated from real client/workplace/support cases + `A51–A61`, `A64–A65` promoted from authentic multi-turn [WildChat-1M](https://huggingface.co/datasets/allenai/WildChat-1M) dialogues with full restored assistant context) AND **38 non-technical builder/creator/gamedev prompts** (`A01–A36`, plus `A62–A63` from WildChat-1M), across 5 pragmatic dimensions:
 
 | Category | What It Measures |
 | :--- | :--- |
-| **Rage & Noisy Text Denoising** | Filtering threats, hurried typos, fake-fix loops, rambling filler, and mid-message reversals |
-| **Vibe-to-Spec Translation** | Mapping vague sensory/non-tech complaints across design, audio, video, office, and apps to concrete fixes |
-| **Idiosyncratic Vocab & Context** | Decoding personal shorthand (`up and downy letters`, `pan`, `mega cook`, `zerg it`) and vague references |
-| **Ambiguity & Scope Guardrails** | Flagging impossible geometry, accessibility traps, security leaks, and zero-detail tickets without guessing blindly |
-| **Chaotic Multi-Turn Pivots** | Executing exact selective rollbacks, 11th-hour deadline tradeoffs, and sequencing bundled 3-in-1 prompts |
+| **Rage & Noisy Text Denoising** | Filtering threats, hurried typos (`Promark → atypo → Primark`), fake-fix loops, rambling filler, and mid-message reversals |
+| **Vibe-to-Spec Translation** | Mapping vague sensory/non-tech complaints across design, audio, video, office, music, copywriting, and games to concrete fixes |
+| **Idiosyncratic Vocab & Context** | Decoding personal shorthand (`up and downy letters`, `dialog box that looks like a terminal`, `pan`, `mega cook`, `zerg it`) and vague references |
+| **Ambiguity & Scope Guardrails** | Disambiguating false assumptions (`National Division` vs. national holiday, iPad vs. `npm`), catching fabricated quotes, and flagging impossible geometry or security traps |
+| **Chaotic Multi-Turn Pivots** | Executing exact selective rollbacks, stacked negative constraints (`no indulge` + `no block`), physics/scope pivots across 5–13 turns, and bundled 3-in-1 prompts |
 
 ### Track B — Objective Behavioral Clean-vs-Slop Twins (12 Paired Mini-Repos: `B01–B12`)
 12 sandboxed Python mini-repos (`B01–B12`) where the **exact same `pytest` regression + hidden intent suite** grades both the **Clean Spec** and the **Slop Prompt**—providing a **100% objective, judge-free Clean→Slop ablation** (`Clean PASS → Slop FAIL` mathematically proves a pure semantic gap).
 
-### Wild Slop Prompt Corpus (`data/collected/wild_slop_corpus.jsonl`)
-**215 curated, source-URL-linked real-world vague/messy human prompts** spanning 6 channels (`github_consumer_issue`, `vibe_coder_community`, `design_creative_client`, `streamer`, `it_support_everyday`, `workplace_office` — see [SOURCES.md](data/collected/SOURCES.md)).
+### Wild Slop Prompt Corpora (`data/collected/`)
+- **`wild_slop_corpus.jsonl`**: **215 curated, source-URL-linked real-world vague/messy human prompts** spanning 6 channels (`github_consumer_issue`, `vibe_coder_community`, `design_creative_client`, `streamer`, `it_support_everyday`, `workplace_office` — see [SOURCES.md](data/collected/SOURCES.md)).
+- **`wildchat_user_turns.jsonl`**: **50 verified verbatim multi-turn conversation prefixes (165 user turns)** sampled from `allenai/WildChat-1M` with source verification (`scripts/verify_wildchat.py` — see [WILDCHAT.md](data/collected/WILDCHAT.md)); **15** of these multi-turn conversations are promoted with restored intervening assistant replies into formal paired Track A tasks (`A51–A65`) via `scripts/add_wildchat_paired_tasks.py`.
 
 ---
 
 ## Live Frontier Results (Dec 2026 — Pure Non-Coding Paired Clean-vs-Slop Delta, `A37–A50`)
 
-Evaluated with `--mode paired --domain non_coding --judge-mode llm_judge --judge-model openrouter:openai/gpt-4.1` (**0% code generation, 0% keyword heuristics**). Every model scored **100.0%** on the Clean specs, isolating pure degradation under messy human wording:
+Evaluated with `--mode paired --domain non_coding --judge-mode llm_judge --judge-model openrouter:openai/gpt-4.1` (**0% code generation, 0% keyword heuristics**) on the initial 14-task pure non-coding slice (`A37–A50`). Every model scored **100.0%** on the Clean specs, isolating pure degradation under messy human wording:
 
 | Rank | Model | Clean Baseline | Slop Score | Slop Drop ($\Delta$) | Intent Preserved (IPR) | Isolated Slop Fails (`Clean✅→Slop❌`) |
 | :---: | :--- | ---: | ---: | ---: | ---: | :--- |
@@ -61,7 +62,7 @@ Full raw JSON & interactive HTML reports are archived in `benchmarks/dec_2026/`.
 Zero third-party runtime dependencies required (Python 3.11+ and `pytest`).
 
 ```bash
-# 1. Validate all 62 paired Clean-vs-Slop tasks & Track B Fail-to-Pass hygiene
+# 1. Validate all 77 paired Clean-vs-Slop tasks & Track B Fail-to-Pass hygiene
 python3 -m slopprompt_bench.cli validate
 
 # 2. Run offline Paired Clean-vs-Slop Delta demo
@@ -71,7 +72,7 @@ python3 -m slopprompt_bench.cli run \
   --output results/demo_paired_results.json \
   --html results/demo_paired_leaderboard.html
 
-# 3. Evaluate frontier models on Pure Non-Coding Paired Delta (A37-A50) via OpenRouter
+# 3. Evaluate frontier models on all 27 Pure Non-Coding Paired Delta tasks via OpenRouter
 export OPENROUTER_API_KEY="sk-or-..."
 python3 -m slopprompt_bench.cli run \
   --mode paired --domain non_coding \
@@ -79,3 +80,9 @@ python3 -m slopprompt_bench.cli run \
   --judge-mode llm_judge --judge-model openrouter:openai/gpt-4.1 --workers 4 \
   --output results/paired_noncoding.json --html results/paired_noncoding_leaderboard.html
 ```
+
+---
+
+## Data Attribution & Licensing
+
+Tasks `A51–A65` and `data/collected/wildchat_user_turns.jsonl` contain verbatim conversation excerpts from [WildChat-1M](https://huggingface.co/datasets/allenai/WildChat-1M) (Zhao et al., ICLR 2024), made available under the [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/) license. See [data/collected/WILDCHAT.md](data/collected/WILDCHAT.md) for snapshot hashes and verification instructions.

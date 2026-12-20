@@ -15,7 +15,7 @@ from slopprompt_bench.track_b_eval import verify_fail_to_pass
 
 def test_track_a_dataset_integrity_and_clean_twins():
     tasks = load_track_a()
-    assert len(tasks) == 50
+    assert len(tasks) == 65
     ids = [t.id for t in tasks]
     assert len(set(ids)) == len(ids), "Duplicate Track A task IDs found"
     categories_present = {t.category for t in tasks}
@@ -23,7 +23,12 @@ def test_track_a_dataset_integrity_and_clean_twins():
     for t in tasks:
         assert t.clean_conversation, f"{t.id} missing clean_conversation twin"
     non_coding = [t for t in tasks if "non-coding" in t.tags]
-    assert len(non_coding) == 14
+    assert len(non_coding) == 27
+    wildchat_tasks = [t for t in tasks if "wildchat" in t.tags]
+    assert len(wildchat_tasks) == 15
+    for wt in wildchat_tasks:
+        assert len(wt.conversation) >= 3, f"{wt.id} missing restored multi-turn assistant context"
+        assert any(m.role == "assistant" for m in wt.conversation), f"{wt.id} has no assistant turn"
 
 
 def test_wild_corpus_integrity():
@@ -37,6 +42,23 @@ def test_wild_corpus_integrity():
         assert row["raw_prompt"].strip()
         assert row["source_url"].startswith("https://")
         assert row["category"] in VALID_CATEGORIES
+
+
+def test_wildchat_raw_extract_integrity():
+    wc_path = Path(__file__).resolve().parent.parent / "data" / "collected" / "wildchat_user_turns.jsonl"
+    assert wc_path.exists()
+    rows = [json.loads(line) for line in wc_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(rows) == 50
+    hashes = [r["conversation_hash"] for r in rows]
+    row_indices = [r["row_idx"] for r in rows]
+    assert len(set(hashes)) == 50
+    assert len(set(row_indices)) == 50
+    for row in rows:
+        assert row["dataset"] == "allenai/WildChat-1M"
+        assert row["source_url"].startswith("https://datasets-server.huggingface.co/rows?")
+        assert len(row["user_turns"]) >= 2
+        for turn in row["user_turns"]:
+            assert turn["content"].strip()
 
 
 def test_track_a_discriminates_oracle_vs_bad_baselines():
